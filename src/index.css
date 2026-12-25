@@ -1,3 +1,101 @@
+:root {
+  /* =========================
+     EQUISH BRAND COLORS
+  ========================== */
+
+  --eq-orange: #F87508;
+  --eq-orange-light: #FFAA18;
+  --eq-orange-dark: #D95705;
+
+  --eq-blue: #0858D8;
+  --eq-blue-light: #0878F8;
+  --eq-blue-dark: #173D9C;
+
+  --eq-gold: #FF9A16;
+
+  /* Brand Gradient */
+  --eq-gradient: linear-gradient(
+    120deg,
+    #FFAA18 0%,
+    #F87508 32%,
+    #D94A3D 52%,
+    #0858D8 78%,
+    #0878F8 100%
+  );
+
+  /* =========================
+     LIGHT MODE
+  ========================== */
+
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F7FB;
+  --bg-tertiary: #EDF1F7;
+
+  --surface: #FFFFFF;
+  --surface-hover: #F8FAFD;
+
+  --text-primary: #172033;
+  --text-secondary: #667085;
+  --text-muted: #98A2B3;
+
+  --border: #E5EAF2;
+
+  --primary: #0858D8;
+  --primary-hover: #0648B5;
+
+  --accent: #F87508;
+  --accent-hover: #D95705;
+
+  --success: #16A34A;
+  --warning: #FF9A16;
+  --danger: #DC3545;
+
+  /* =========================
+     DARK MODE
+  ========================== */
+
+  --dark-bg-primary: #0B1220;
+  --dark-bg-secondary: #111C2E;
+  --dark-bg-tertiary: #1A2940;
+
+  --dark-surface: #16243A;
+  --dark-surface-hover: #1D304A;
+
+  --dark-text-primary: #F8FAFC;
+  --dark-text-secondary: #A8B3C7;
+  --dark-text-muted: #78869C;
+
+  --dark-border: #263750;
+
+  --dark-primary: #368BFF;
+  --dark-primary-hover: #5A9FFF;
+
+  --dark-accent: #FF922B;
+  --dark-accent-hover: #FFAA50;
+}
+
+/* Dark theme activation */
+.dark {
+  --bg-primary: var(--dark-bg-primary);
+  --bg-secondary: var(--dark-bg-secondary);
+  --bg-tertiary: var(--dark-bg-tertiary);
+
+  --surface: var(--dark-surface);
+  --surface-hover: var(--dark-surface-hover);
+
+  --text-primary: var(--dark-text-primary);
+  --text-secondary: var(--dark-text-secondary);
+  --text-muted: var(--dark-text-muted);
+
+  --border: var(--dark-border);
+
+  --primary: var(--dark-primary);
+  --primary-hover: var(--dark-primary-hover);
+
+  --accent: var(--dark-accent);
+  --accent-hover: var(--dark-accent-hover);
+}
+
 *,
 *::before,
 *::after {
@@ -9,6 +107,6 @@
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  color: #111827;
-  background-color: #ffffff;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
 }
