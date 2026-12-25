@@ -38,7 +38,12 @@ export function Welcome({ onGetStarted, onHaveAccount }: WelcomeProps) {
           className="mt-4 max-w-[290px] text-[1.5rem] leading-[1.22] font-bold tracking-[-0.025em] text-[var(--text-primary)] md:max-w-[300px] md:text-[1.5rem] lg:max-w-[360px] lg:text-[1.75rem] xl:max-w-[420px] xl:text-[2.125rem]"
         >
           Connect with friends on{' '}
-          <span className="text-[var(--primary)]">{env.appName}</span>
+          <span
+            className="bg-clip-text text-transparent"
+            style={{ backgroundImage: 'var(--eq-gradient)' }}
+          >
+            {env.appName}
+          </span>
         </motion.h1>
 
         <motion.p
@@ -60,8 +65,7 @@ export function Welcome({ onGetStarted, onHaveAccount }: WelcomeProps) {
         <button
           type="button"
           onClick={onGetStarted}
-          className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 lg:h-12 lg:text-[0.9375rem]"
-          style={{ background: 'var(--eq-gradient)' }}
+          className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none bg-[var(--primary)] px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
         >
           <FontAwesomeIcon
             icon={faBolt}
@@ -73,7 +77,7 @@ export function Welcome({ onGetStarted, onHaveAccount }: WelcomeProps) {
         <button
           type="button"
           onClick={onHaveAccount}
-          className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-[var(--primary)]/40 bg-[var(--surface)] px-6 text-[0.875rem] font-semibold text-[var(--primary)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
+          className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-[var(--accent)]/45 bg-[var(--surface)] px-6 text-[0.875rem] font-semibold text-[var(--accent)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
         >
           I already have an account
         </button>

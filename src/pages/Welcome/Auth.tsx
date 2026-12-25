@@ -40,7 +40,7 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-full flex-1 flex-col justify-start px-5 pt-14 pb-[calc(18px+env(safe-area-inset-bottom,0px))] md:flex-none md:px-2 md:pt-6 md:pb-6"
+      className="flex w-full flex-1 flex-col justify-center px-5 py-8 md:flex-none md:px-2 md:py-6"
     >
       {/* Brand + Dynamic Greeting */}
       <div className="mb-4 flex flex-col items-center text-center">
@@ -101,9 +101,9 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
               aria-selected={isActive}
               onClick={() => setTab(item)}
               className={cn(
-                'relative h-9 cursor-pointer rounded-lg border-none bg-transparent text-[0.8125rem] font-semibold transition-colors',
+                'relative h-9 cursor-pointer rounded-lg border-none bg-transparent text-[0.8125rem] font-semibold transition-colors duration-200',
                 isActive
-                  ? 'text-[var(--text-primary)]'
+                  ? 'text-white'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
               )}
             >
@@ -111,7 +111,12 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
                 <motion.span
                   layoutId="auth-tab-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg border border-[var(--border)] bg-[var(--surface)]"
+                  className={cn(
+                    'absolute inset-0 rounded-lg transition-colors duration-200',
+                    item === 'login'
+                      ? 'bg-[var(--primary)]'
+                      : 'bg-[var(--accent)]',
+                  )}
                 />
               )}
               <span className="relative z-10">
@@ -347,7 +352,7 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
                       alt=""
                       className="-ml-2 h-7 w-7 rounded-full border-2 border-[var(--bg-secondary)] object-cover"
                     />
-                    <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--bg-secondary)] bg-[var(--primary)] text-[0.625rem] font-bold text-white">
+                    <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--bg-secondary)] bg-[var(--text-primary)] text-[0.625rem] font-bold text-[var(--bg-primary)]">
                       +12
                     </span>
                   </div>
@@ -411,8 +416,12 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="group mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85"
-        style={{ background: 'var(--eq-gradient)' }}
+        className={cn(
+          'group mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]',
+          tab === 'login'
+            ? 'bg-[var(--primary)] hover:bg-[var(--primary-hover)] focus-visible:ring-[var(--primary)]'
+            : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] focus-visible:ring-[var(--accent)]',
+        )}
       >
         <span>{tab === 'login' ? 'Sign in' : 'Create account'}</span>
         <FontAwesomeIcon
@@ -434,37 +443,48 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
       </motion.div>
 
       {/* Footer */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.34 }}
-        className="mt-4 min-h-[36px]"
-      >
-        {tab === 'login' ? (
-          <p className="text-center text-[0.78rem] text-[var(--text-secondary)]">
-            New to {env.appName}?{' '}
-            <button
-              type="button"
-              onClick={() => setTab('signup')}
-              className="cursor-pointer border-none bg-transparent font-semibold text-[var(--primary)] hover:underline"
+      <div className="mt-4 min-h-[36px] overflow-hidden">
+        <AnimatePresence mode="wait">
+          {tab === 'login' ? (
+            <motion.p
+              key="footer-login"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center text-[0.78rem] text-[var(--text-secondary)]"
             >
-              Create an account
-            </button>
-          </p>
-        ) : (
-          <p className="text-center text-[0.75rem] leading-snug text-[var(--text-secondary)]">
-            By continuing, you agree to {env.appName}&apos;s{' '}
-            <a
-              href="#terms"
-              onClick={(e) => e.preventDefault()}
-              className="font-semibold text-[var(--primary)] no-underline hover:underline"
+              New to {env.appName}?{' '}
+              <button
+                type="button"
+                onClick={() => setTab('signup')}
+                className="cursor-pointer border-none bg-transparent font-semibold text-[var(--accent)] hover:underline"
+              >
+                Create an account
+              </button>
+            </motion.p>
+          ) : (
+            <motion.p
+              key="footer-signup"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center text-[0.75rem] leading-snug text-[var(--text-secondary)]"
             >
-              Terms of Service
-            </a>
-            .
-          </p>
-        )}
-      </motion.div>
+              By continuing, you agree to {env.appName}&apos;s{' '}
+              <a
+                href="#terms"
+                onClick={(e) => e.preventDefault()}
+                className="font-semibold text-[var(--primary)] no-underline hover:underline"
+              >
+                Terms of Service
+              </a>
+              .
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
     </form>
   );
 }
