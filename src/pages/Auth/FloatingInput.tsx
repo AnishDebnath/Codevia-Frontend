@@ -29,7 +29,7 @@ export function FloatingInput({
     <div className="relative w-full pt-2">
       <label
         htmlFor={id}
-        className="absolute top-0 left-3 z-10 bg-[var(--bg-primary)] px-1.5 text-[0.75rem] font-medium text-[var(--text-secondary)] md:bg-[var(--surface)]"
+        className="absolute top-0 left-3 z-10 bg-[var(--bg-primary)] px-1.5 text-[0.75rem] font-medium text-[var(--text-secondary)]"
       >
         {label}
       </label>

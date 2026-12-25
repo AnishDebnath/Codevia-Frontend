@@ -16,7 +16,7 @@ const SLIDER_IMAGES = [
   },
 ];
 
-export function IntroImageSlider() {
+export function ImageSlider() {
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
@@ -27,25 +27,22 @@ export function IntroImageSlider() {
   }, []);
 
   return (
-    <div className="relative h-[62dvh] min-h-[380px] w-full bg-[var(--bg-primary)] sm:h-[64dvh] md:h-full md:min-h-dvh">
-      {/* Image layer masked directly so alpha reaches 0 before container edge */}
-      <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_0%,#000_64%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_64%,transparent_98%)] md:[mask-image:linear-gradient(to_right,#000_0%,#000_62%,transparent_95%)] md:[-webkit-mask-image:linear-gradient(to_right,#000_0%,#000_62%,transparent_95%)]">
-        {SLIDER_IMAGES.map((item, index) => (
-          <img
-            key={item.src}
-            src={item.src}
-            alt={item.alt}
-            className={cn(
-              'absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700',
-              index === slide ? 'opacity-100' : 'opacity-0',
-            )}
-          />
-        ))}
-      </div>
+    <div className="relative h-[60dvh] min-h-[360px] w-full overflow-hidden bg-[var(--bg-secondary)] sm:h-[62dvh] md:h-dvh">
+      {SLIDER_IMAGES.map((item, index) => (
+        <img
+          key={item.src}
+          src={item.src}
+          alt={item.alt}
+          className={cn(
+            'absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700',
+            index === slide ? 'opacity-100' : 'opacity-0',
+          )}
+        />
+      ))}
 
       {/* Slider dots */}
       <div
-        className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 md:bottom-10"
+        className="absolute bottom-11 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 md:bottom-7"
         role="tablist"
         aria-label="Gallery slides"
       >
