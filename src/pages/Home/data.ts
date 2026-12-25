@@ -1,0 +1,107 @@
+import { env } from '@/config/env';
+import type { FeedPost, MoodItem, SuggestedUser } from './types';
+
+export const HEADER_AVATARS = [
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces',
+];
+
+export const INITIAL_MOODS: MoodItem[] = [
+  {
+    id: 'add-mood',
+    name: '+ Add Mood',
+    avatar:
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=faces',
+    isAdd: true,
+  },
+  {
+    id: 'mood-maria',
+    name: 'Maria Jones',
+    emoji: '😊',
+    avatar:
+      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-dave',
+    name: 'Dave Hardison',
+    avatar:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-san',
+    name: 'San Mark',
+    avatar:
+      'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&h=520&fit=crop',
+  },
+];
+
+export const INITIAL_POSTS: FeedPost[] = [
+  {
+    id: 'post-1',
+    authorName: 'Dave Hardison',
+    handle: '@dave_hardison',
+    timeAgo: '15min ago',
+    avatar:
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
+    caption: `${env.appName} makes connecting with others feel more natural and fun.`,
+    image:
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&h=760&fit=crop',
+    likes: 34600,
+    comments: '2.1k',
+    reposts: 6300,
+    views: '2.1M',
+    liked: true,
+  },
+  {
+    id: 'post-2',
+    authorName: 'San Mark',
+    handle: '@san_mark',
+    timeAgo: '2hrs ago',
+    avatar:
+      'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=120&h=120&fit=crop&crop=faces',
+    caption: 'Golden hour coffee runs hit different when the crew shows up.',
+    image:
+      'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=760&fit=crop',
+    likes: 12400,
+    comments: '842',
+    reposts: 1900,
+    views: '418k',
+  },
+];
+
+export const SUGGESTED_USERS: SuggestedUser[] = [
+  {
+    id: 'sug-1',
+    name: 'Maria Jones',
+    handle: '@maria_jones',
+    avatar:
+      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&h=120&fit=crop&crop=faces',
+  },
+  {
+    id: 'sug-2',
+    name: 'Liam Carter',
+    handle: '@liam_carter',
+    avatar:
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=faces',
+  },
+  {
+    id: 'sug-3',
+    name: 'Nora Patel',
+    handle: '@nora_patel',
+    avatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces',
+  },
+];
+
+export function formatCount(value: number): string {
+  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
+  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
+  return String(value);
+}
