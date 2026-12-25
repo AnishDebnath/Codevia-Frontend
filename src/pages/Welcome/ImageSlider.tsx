@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
 
 const SLIDER_IMAGES = [
@@ -27,7 +28,12 @@ export function ImageSlider() {
   }, []);
 
   return (
-    <div className="relative h-[60dvh] min-h-[360px] w-full overflow-hidden bg-[var(--bg-secondary)] sm:h-[62dvh] md:h-dvh">
+    <motion.div
+      initial={{ opacity: 0, scale: 1.04 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="relative h-[60dvh] min-h-[360px] w-full overflow-hidden bg-[var(--bg-secondary)] sm:h-[62dvh] md:h-dvh"
+    >
       {SLIDER_IMAGES.map((item, index) => (
         <img
           key={item.src}
@@ -41,7 +47,10 @@ export function ImageSlider() {
       ))}
 
       {/* Slider dots */}
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.3 }}
         className="absolute bottom-11 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 md:bottom-7"
         role="tablist"
         aria-label="Gallery slides"
@@ -62,7 +71,7 @@ export function ImageSlider() {
             )}
           />
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

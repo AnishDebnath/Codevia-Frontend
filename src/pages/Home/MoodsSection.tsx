@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faImage } from '@fortawesome/free-regular-svg-icons';
 import type { MoodItem } from './types';
@@ -10,10 +11,17 @@ export function MoodsSection({ moods }: MoodsSectionProps) {
   return (
     <section className="pt-1.5 pb-3.5" aria-label="Moods">
       <div className="no-scrollbar flex items-start gap-3 overflow-x-auto px-4 pt-1 pb-0.5">
-        {moods.map((mood) => (
-          <button
+        {moods.map((mood, index) => (
+          <motion.button
             key={mood.id}
             type="button"
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{
+              duration: 0.35,
+              delay: index * 0.05,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="group flex w-[102px] shrink-0 cursor-pointer flex-col items-center gap-1.5 border-none bg-transparent p-0 text-center text-[var(--text-primary)]"
           >
             {mood.isAdd ? (
@@ -44,7 +52,7 @@ export function MoodsSection({ moods }: MoodsSectionProps) {
               {mood.name}
               {mood.emoji ? ` ${mood.emoji}` : ''}
             </span>
-          </button>
+          </motion.button>
         ))}
       </div>
     </section>

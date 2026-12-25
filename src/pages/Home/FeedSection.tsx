@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faComment as faCommentRegular,
@@ -38,8 +39,16 @@ export function FeedSection({
         const repostCount = post.reposts + (isReposted ? 1 : 0);
 
         return (
-          <article
+          <motion.article
             key={post.id}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: 0.4,
+              delay: index * 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className={cn(
               'px-4 pb-4 md:py-4',
               index === 0 ? 'pt-2' : 'border-t border-[var(--border)] pt-3.5',
@@ -144,7 +153,7 @@ export function FeedSection({
                 <span>{post.views}</span>
               </span>
             </div>
-          </article>
+          </motion.article>
         );
       })}
     </section>

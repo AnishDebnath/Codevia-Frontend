@@ -1,17 +1,26 @@
+import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAnglesRight } from '@fortawesome/free-solid-svg-icons';
+import { faBolt } from '@fortawesome/free-solid-svg-icons';
 import logo from '@/assets/logo.png';
 import { env } from '@/config/env';
 
 interface WelcomeProps {
-  onContinue: () => void;
+  onGetStarted: () => void;
+  onHaveAccount: () => void;
 }
 
-export function Welcome({ onContinue }: WelcomeProps) {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function Welcome({ onGetStarted, onHaveAccount }: WelcomeProps) {
   return (
     <div className="flex flex-1 flex-col items-center justify-between px-6 pt-8 pb-[calc(28px+env(safe-area-inset-bottom,0px))] text-center md:flex-none md:items-start md:px-0 md:py-6 md:text-left">
       <div className="flex flex-1 flex-col items-center justify-center md:flex-none md:items-start">
-        <div className="inline-flex items-center gap-2.5 select-none">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.84 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+          className="inline-flex items-center gap-2.5 select-none"
+        >
           <img
             src={logo}
             alt={env.appName}
@@ -20,29 +29,55 @@ export function Welcome({ onContinue }: WelcomeProps) {
           <span className="text-[1.5rem] font-extrabold leading-none tracking-[-0.025em] text-[var(--text-primary)] lg:text-[1.625rem] xl:text-[1.875rem]">
             {env.appName}
           </span>
-        </div>
+        </motion.div>
 
-        <h1 className="mt-4 max-w-[290px] text-[1.5rem] leading-[1.22] font-bold tracking-[-0.025em] text-[var(--text-primary)] md:max-w-[300px] md:text-[1.5rem] lg:max-w-[360px] lg:text-[1.75rem] xl:max-w-[420px] xl:text-[2.125rem]">
+        <motion.h1
+          initial={{ opacity: 0, x: -18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.42, delay: 0.08, ease: EASE }}
+          className="mt-4 max-w-[290px] text-[1.5rem] leading-[1.22] font-bold tracking-[-0.025em] text-[var(--text-primary)] md:max-w-[300px] md:text-[1.5rem] lg:max-w-[360px] lg:text-[1.75rem] xl:max-w-[420px] xl:text-[2.125rem]"
+        >
           Connect with friends on{' '}
           <span className="text-[var(--primary)]">{env.appName}</span>
-        </h1>
-        <p className="mt-2.5 max-w-[270px] text-[0.875rem] leading-[1.55] text-[var(--text-secondary)] md:max-w-[290px] lg:max-w-[340px] lg:text-[0.9375rem] xl:text-[1rem]">
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, x: 18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.42, delay: 0.16, ease: EASE }}
+          className="mt-2.5 max-w-[270px] text-[0.875rem] leading-[1.55] text-[var(--text-secondary)] md:max-w-[290px] lg:max-w-[340px] lg:text-[0.9375rem] xl:text-[1rem]"
+        >
           Share your updates and create new moments with your circle.
-        </p>
+        </motion.p>
       </div>
 
-      <button
-        type="button"
-        onClick={onContinue}
-        className="group mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 md:mt-6 md:max-w-[280px] lg:h-12 lg:max-w-[320px] lg:text-[0.9375rem] xl:max-w-[340px]"
-        style={{ background: 'var(--eq-gradient)' }}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 26, delay: 0.24 }}
+        className="mt-6 flex w-full flex-col gap-2.5 md:max-w-[300px] lg:max-w-[320px] xl:max-w-[340px]"
       >
-        <span>Continue</span>
-        <FontAwesomeIcon
-          icon={faAnglesRight}
-          className="text-[13px] transition-transform duration-200 group-hover:translate-x-0.5"
-        />
-      </button>
+        <button
+          type="button"
+          onClick={onGetStarted}
+          className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 lg:h-12 lg:text-[0.9375rem]"
+          style={{ background: 'var(--eq-gradient)' }}
+        >
+          <FontAwesomeIcon
+            icon={faBolt}
+            className="text-[13px] transition-transform duration-200 group-hover:scale-110"
+          />
+          <span>Get Started</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onHaveAccount}
+          className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-[var(--primary)]/40 bg-[var(--surface)] px-6 text-[0.875rem] font-semibold text-[var(--primary)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
+        >
+          I already have an account
+        </button>
+      </motion.div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faBell,
@@ -13,7 +14,12 @@ interface HomeHeaderProps {
 
 export function HomeHeader({ avatars }: HomeHeaderProps) {
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 bg-[color-mix(in_srgb,var(--bg-primary)_92%,transparent)] backdrop-blur-md md:pt-4 md:pb-3 lg:justify-end">
+    <motion.header
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-20 flex items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 bg-[color-mix(in_srgb,var(--bg-primary)_92%,transparent)] backdrop-blur-md md:pt-4 md:pb-3 lg:justify-end"
+    >
       <a
         href="#top"
         className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[1.125rem] font-extrabold leading-none tracking-[-0.03em] text-[var(--text-primary)] no-underline select-none sm:text-[1.2rem] lg:hidden"
@@ -62,6 +68,6 @@ export function HomeHeader({ avatars }: HomeHeaderProps) {
           <FontAwesomeIcon icon={faBell} className="text-[18px]" />
         </button>
       </div>
-    </header>
+    </motion.header>
   );
 }
