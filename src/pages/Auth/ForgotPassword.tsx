@@ -115,7 +115,8 @@ export function ForgotPassword({
                 delay: 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group mt-6 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none bg-[var(--primary)] px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
+              className="group mt-6 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 lg:h-12 lg:text-[0.9375rem]"
+              style={{ background: 'var(--eq-gradient)' }}
             >
               <span>Send Reset Link</span>
               <FontAwesomeIcon
@@ -280,7 +281,8 @@ export function ForgotPassword({
                 delay: 0.16,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group mt-6 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none bg-[var(--primary)] px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
+              className="group mt-6 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 lg:h-12 lg:text-[0.9375rem]"
+              style={{ background: 'var(--eq-gradient)' }}
             >
               <span>Reset Password</span>
               <FontAwesomeIcon
@@ -344,7 +346,8 @@ export function ForgotPassword({
                 delay: 0.22,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="mt-6 inline-flex h-11 w-full max-w-[200px] cursor-pointer items-center justify-center rounded-xl border-none bg-[var(--primary)] px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]"
+              className="mt-6 inline-flex h-11 w-full max-w-[200px] cursor-pointer items-center justify-center rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 lg:h-12 lg:text-[0.9375rem]"
+              style={{ background: 'var(--eq-gradient)' }}
             >
               Sign in
             </motion.button>

@@ -422,12 +422,8 @@ export function Auth({
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className={cn(
-          'group mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] lg:h-12 lg:text-[0.9375rem]',
-          tab === 'login'
-            ? 'bg-[var(--primary)] hover:bg-[var(--primary-hover)] focus-visible:ring-[var(--primary)]'
-            : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] focus-visible:ring-[var(--accent)]',
-        )}
+        className="group mt-5 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-none px-6 text-[0.875rem] font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-y-0 active:scale-[0.985] active:brightness-85 lg:h-12 lg:text-[0.9375rem]"
+        style={{ background: 'var(--eq-gradient)' }}
       >
         <span>{tab === 'login' ? 'Sign in' : 'Create account'}</span>
         <FontAwesomeIcon

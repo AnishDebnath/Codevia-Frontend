@@ -61,22 +61,24 @@ export function WelcomePage({
           step === 'welcome' && '-mt-7 rounded-t-[30px]',
         )}
       >
-        {/* Flowing WebGL2 Grainient Background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-        >
-          <Grainient
-            colors={['#FFFFFF', '#F5F8FF', '#DCE9FF', '#0878F8', '#FFAA18']}
-            angle={55}
-            flow={1.5}
-            silk={0.35}
-            speed={9}
-            grainAmount={0.05}
-            intro={false}
-            lightMode
-          />
-        </div>
+        {/* Flowing WebGL2 Grainient Background (Welcome step only) */}
+        {step === 'welcome' && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-45"
+          >
+            <Grainient
+              colors={['#FFFFFF', '#F5F8FF', '#DCE9FF', '#0878F8', '#FFAA18']}
+              angle={55}
+              flow={1.5}
+              silk={0.35}
+              speed={9}
+              grainAmount={0.05}
+              intro={false}
+              lightMode
+            />
+          </div>
+        )}
 
         {showBack && (
           <motion.button

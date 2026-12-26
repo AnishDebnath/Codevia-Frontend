@@ -8,7 +8,8 @@ export function NotFoundPage() {
       <p className="text-[var(--text-secondary)]">Page not found.</p>
       <Link
         to={ROUTES.HOME}
-        className="rounded-full bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-white no-underline hover:bg-[var(--primary-hover)]"
+        className="inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold text-white no-underline transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 active:translate-y-0 active:scale-[0.985]"
+        style={{ background: 'var(--eq-gradient)' }}
       >
         Back to home
       </Link>
