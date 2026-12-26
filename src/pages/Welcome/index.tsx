@@ -43,9 +43,9 @@ export function WelcomePage() {
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25 }}
-            className="absolute top-4 left-4 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-secondary)] md:top-6 md:left-7"
+            className="absolute top-4 left-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--primary)] transition-all duration-200 ease-out hover:-translate-x-0.5 hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_8%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] active:translate-x-0 active:scale-95 md:top-6 md:left-7"
           >
-            <FontAwesomeIcon icon={faArrowLeft} className="text-[15px]" />
+            <FontAwesomeIcon icon={faArrowLeft} className="text-[14px]" />
           </motion.button>
         )}
 
