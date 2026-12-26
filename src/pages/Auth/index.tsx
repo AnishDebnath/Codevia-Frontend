@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import Grainient from '@/components/ui/Grainient';
 import { ROUTES } from '@/routes';
 import { cn } from '@/utils/cn';
 import { Auth } from './login-signup';
@@ -56,10 +57,27 @@ export function WelcomePage({
       {/* Right Side (Desktop/Tablet) / Bottom Sheet (Mobile): Content */}
       <div
         className={cn(
-          'relative z-20 flex flex-1 flex-col justify-center bg-[var(--bg-primary)] md:mt-0 md:-ml-7 md:min-h-dvh md:rounded-t-none md:rounded-l-[30px] md:px-9 md:py-8 lg:px-14 xl:px-20',
+          'relative z-20 flex flex-1 flex-col justify-center overflow-hidden bg-[var(--bg-primary)] md:mt-0 md:-ml-7 md:min-h-dvh md:rounded-t-none md:rounded-l-[30px] md:px-9 md:py-8 lg:px-14 xl:px-20',
           step === 'welcome' && '-mt-7 rounded-t-[30px]',
         )}
       >
+        {/* Flowing WebGL2 Grainient Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+        >
+          <Grainient
+            colors={['#FFFFFF', '#F5F8FF', '#DCE9FF', '#0878F8', '#FFAA18']}
+            angle={55}
+            flow={1.5}
+            silk={0.35}
+            speed={9}
+            grainAmount={0.05}
+            intro={false}
+            lightMode
+          />
+        </div>
+
         {showBack && (
           <motion.button
             type="button"
@@ -74,7 +92,7 @@ export function WelcomePage({
           </motion.button>
         )}
 
-        <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center lg:max-w-[440px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center lg:max-w-[440px]">
           <AnimatePresence mode="wait">
             {step === 'welcome' && (
               <motion.div
