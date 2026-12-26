@@ -40,6 +40,60 @@ export const INITIAL_MOODS: MoodItem[] = [
     image:
       'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&h=520&fit=crop',
   },
+  {
+    id: 'mood-nora',
+    name: 'Nora Patel',
+    emoji: '☕',
+    avatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-liam',
+    name: 'Liam Carter',
+    emoji: '🎧',
+    avatar:
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-elena',
+    name: 'Elena Kim',
+    emoji: '✨',
+    avatar:
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-arjun',
+    name: 'Arjun Rao',
+    emoji: '🏙️',
+    avatar:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-chloe',
+    name: 'Chloe Brooks',
+    emoji: '🌸',
+    avatar:
+      'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&h=520&fit=crop',
+  },
+  {
+    id: 'mood-kai',
+    name: 'Kai Sato',
+    emoji: '🌊',
+    avatar:
+      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&h=120&fit=crop&crop=faces',
+    image:
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=520&fit=crop',
+  },
 ];
 
 export const INITIAL_POSTS: FeedPost[] = [

@@ -12,7 +12,7 @@ import {
 } from './data';
 import { FeedSection } from './FeedSection';
 import { HomeHeader } from './HomeHeader';
-import { MoodsSection } from './MoodsSection';
+import { Story } from './Story';
 import { SuggestedRail } from './SuggestedRail';
 
 export function HomePage() {
@@ -45,7 +45,7 @@ export function HomePage() {
           className="mx-auto w-full max-w-[600px] pb-[calc(82px+env(safe-area-inset-bottom,0px))] md:max-w-[640px] md:px-3 md:pb-8 lg:max-w-[620px] xl:min-h-dvh xl:max-w-[640px] xl:border-r xl:border-[var(--border)]"
         >
           <HomeHeader avatars={HEADER_AVATARS} />
-          <MoodsSection moods={INITIAL_MOODS} />
+          <Story moods={INITIAL_MOODS} />
           <FeedSection
             posts={INITIAL_POSTS}
             likedIds={likedIds}
