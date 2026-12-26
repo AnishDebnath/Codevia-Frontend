@@ -14,15 +14,20 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import logo from '@/assets/logo.png';
 import { env } from '@/config/env';
-import { SocialAuthButtons } from '@/pages/Auth/SocialAuthButtons';
 import { cn } from '@/utils/cn';
+import { AuthButtons } from './AuthButtons';
 
 interface AuthProps {
   initialTab: 'login' | 'signup';
+  onForgotPassword: () => void;
   onComplete: () => void;
 }
 
-export function Auth({ initialTab, onComplete }: AuthProps) {
+export function Auth({
+  initialTab,
+  onForgotPassword,
+  onComplete,
+}: AuthProps) {
   const [tab, setTab] = useState<'login' | 'signup'>(initialTab);
   const [fullName, setFullName] = useState('');
   const [identifier, setIdentifier] = useState('');
@@ -243,6 +248,7 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
                 {tab === 'login' && (
                   <button
                     type="button"
+                    onClick={onForgotPassword}
                     className="cursor-pointer border-none bg-transparent text-[0.75rem] font-semibold text-[var(--primary)] hover:underline"
                   >
                     Forgot password?
@@ -436,7 +442,7 @@ export function Auth({ initialTab, onComplete }: AuthProps) {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.35, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >
-        <SocialAuthButtons
+        <AuthButtons
           label="Or continue with"
           onSocialClick={onComplete}
         />

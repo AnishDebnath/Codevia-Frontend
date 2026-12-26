@@ -1,12 +1,12 @@
-interface SocialAuthButtonsProps {
+interface AuthButtonsProps {
   label: string;
   onSocialClick?: (provider: 'google') => void;
 }
 
-export function SocialAuthButtons({
+export function AuthButtons({
   label,
   onSocialClick,
-}: SocialAuthButtonsProps) {
+}: AuthButtonsProps) {
   return (
     <div className="w-full">
       <div className="my-3.5 flex items-center gap-3">

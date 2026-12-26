@@ -1,9 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { MainLayout } from '@/layouts/MainLayout';
-import { AuthPage } from '@/pages/Auth';
 import { HomePage } from '@/pages/Home';
 import { NotFoundPage } from '@/pages/NotFound';
-import { WelcomePage } from '@/pages/Welcome';
+import { WelcomePage } from '@/pages/Auth';
 
 export const ROUTES = {
   WELCOME: '/',
@@ -13,6 +12,7 @@ export const ROUTES = {
   PROFILE: '/profile',
   LOGIN: '/login',
   SIGNUP: '/signup',
+  FORGOT_PASSWORD: '/forgot-password',
 } as const;
 
 export const router = createBrowserRouter([
@@ -21,8 +21,18 @@ export const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <WelcomePage /> },
-      { path: ROUTES.LOGIN, element: <AuthPage mode="login" /> },
-      { path: ROUTES.SIGNUP, element: <AuthPage mode="signup" /> },
+      {
+        path: ROUTES.LOGIN,
+        element: <WelcomePage initialStep="auth" initialAuthTab="login" />,
+      },
+      {
+        path: ROUTES.SIGNUP,
+        element: <WelcomePage initialStep="auth" initialAuthTab="signup" />,
+      },
+      {
+        path: ROUTES.FORGOT_PASSWORD,
+        element: <WelcomePage initialStep="forgot" />,
+      },
       { path: ROUTES.HOME, element: <HomePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
