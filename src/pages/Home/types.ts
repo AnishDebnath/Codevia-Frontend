@@ -7,6 +7,14 @@ export interface MoodItem {
   isAdd?: boolean;
 }
 
+export interface PostComment {
+  id: string;
+  authorName: string;
+  avatar: string;
+  text: string;
+  timeAgo: string;
+}
+
 export interface FeedPost {
   id: string;
   authorName: string;
@@ -17,6 +25,7 @@ export interface FeedPost {
   image: string;
   likes: number;
   comments: string;
+  previewComments: PostComment[];
   reposts: number;
   views: string;
   liked?: boolean;

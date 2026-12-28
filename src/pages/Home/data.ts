@@ -103,6 +103,24 @@ export const INITIAL_POSTS: FeedPost[] = [
       'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&h=760&fit=crop',
     likes: 34600,
     comments: '2.1k',
+    previewComments: [
+      {
+        id: 'c-1',
+        authorName: 'Maria Jones',
+        avatar:
+          'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&h=120&fit=crop&crop=faces',
+        text: 'Love the energy in this shot!',
+        timeAgo: '10m',
+      },
+      {
+        id: 'c-2',
+        authorName: 'Liam Carter',
+        avatar:
+          'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&h=120&fit=crop&crop=faces',
+        text: 'Best weekend crew right here.',
+        timeAgo: '6m',
+      },
+    ],
     reposts: 6300,
     views: '2.1M',
     liked: true,
@@ -119,6 +137,24 @@ export const INITIAL_POSTS: FeedPost[] = [
       'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=760&fit=crop',
     likes: 12400,
     comments: '842',
+    previewComments: [
+      {
+        id: 'c-3',
+        authorName: 'Nora Patel',
+        avatar:
+          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces',
+        text: 'Need to join the next morning run.',
+        timeAgo: '1h',
+      },
+      {
+        id: 'c-4',
+        authorName: 'Arjun Rao',
+        avatar:
+          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
+        text: 'That spot never misses.',
+        timeAgo: '42m',
+      },
+    ],
     reposts: 1900,
     views: '418k',
   },

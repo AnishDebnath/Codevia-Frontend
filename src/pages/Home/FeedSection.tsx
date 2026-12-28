@@ -2,13 +2,14 @@ import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faComment as faCommentRegular,
-  faHeart as faHeartRegular,
+  faEye,
+  faStar as faStarRegular,
 } from '@fortawesome/free-regular-svg-icons';
 import {
+  faChevronRight,
   faEllipsisVertical,
-  faGhost,
-  faHeart as faHeartSolid,
   faRetweet,
+  faStar as faStarSolid,
 } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/utils/cn';
 import { formatCount } from './data';
@@ -104,16 +105,16 @@ export function FeedSection({
                   type="button"
                   onClick={() => onToggleLike(post.id)}
                   aria-pressed={isLiked}
-                  aria-label={`Like post (${formatCount(likeCount)})`}
+                  aria-label={`Star post (${formatCount(likeCount)})`}
                   className={cn(
                     'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-none bg-transparent px-0.5 py-1 text-[0.8rem] font-medium transition-all hover:text-[var(--text-primary)] active:scale-92',
                     isLiked
-                      ? 'text-[var(--eq-orange)]'
+                      ? 'text-[var(--eq-gold)]'
                       : 'text-[var(--text-secondary)]',
                   )}
                 >
                   <FontAwesomeIcon
-                    icon={isLiked ? faHeartSolid : faHeartRegular}
+                    icon={isLiked ? faStarSolid : faStarRegular}
                     className="text-[18px]"
                   />
                   <span>{formatCount(likeCount)}</span>
@@ -149,10 +150,49 @@ export function FeedSection({
                 className="inline-flex items-center gap-1.5 text-[0.8rem] font-medium text-[var(--text-muted)]"
                 aria-label={`${post.views} views`}
               >
-                <FontAwesomeIcon icon={faGhost} className="text-[16px]" />
+                <FontAwesomeIcon icon={faEye} className="text-[16px]" />
                 <span>{post.views}</span>
               </span>
             </div>
+
+            {post.previewComments.length > 0 && (
+              <>
+                <div className="mt-3 flex flex-col gap-2">
+                  {post.previewComments.slice(0, 2).map((comment) => (
+                    <div key={comment.id} className="flex items-start gap-2">
+                      <img
+                        src={comment.avatar}
+                        alt={comment.authorName}
+                        className="mt-0.5 h-6 w-6 shrink-0 rounded-full bg-[var(--bg-tertiary)] object-cover"
+                        loading="lazy"
+                      />
+                      <div className="min-w-0 flex-1 rounded-xl rounded-tl-sm bg-[var(--bg-secondary)] px-2.5 py-1.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="truncate text-[0.76rem] font-semibold text-[var(--text-primary)]">
+                            {comment.authorName}
+                          </span>
+                          <span className="shrink-0 text-[0.68rem] text-[var(--text-muted)]">
+                            {comment.timeAgo}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[0.8rem] leading-[1.35] text-[var(--text-secondary)]">
+                          {comment.text}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-label={`See all ${post.comments} comments`}
+                  className="mt-2 flex w-full cursor-pointer items-center justify-between rounded-xl border-none bg-transparent px-1 py-1 text-[0.76rem] font-semibold text-[var(--primary)] transition-colors hover:bg-[var(--bg-secondary)]"
+                >
+                  <span>See all {post.comments} comments</span>
+                  <FontAwesomeIcon icon={faChevronRight} className="text-[11px]" />
+                </button>
+              </>
+            )}
           </motion.article>
         );
       })}

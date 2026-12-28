@@ -25,15 +25,27 @@ export function BottomNavbar({
   activeTab,
   onChangeTab,
 }: BottomNavbarProps) {
-  const renderTab = (tab: NavTab, label: string, icon: typeof faHouse) => {
+  const renderTab = (
+    tab: NavTab,
+    label: string,
+    icon: typeof faHouse,
+    index: number,
+  ) => {
     const isActive = activeTab === tab;
 
     return (
-      <button
+      <motion.button
         key={tab}
         type="button"
         onClick={() => onChangeTab(tab)}
         aria-current={isActive ? 'page' : undefined}
+        initial={{ opacity: 0, x: -16 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{
+          duration: 0.32,
+          delay: 0.06 + index * 0.07,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         className={cn(
           'relative flex h-12 min-w-[52px] flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full border-none bg-transparent px-1.5 text-[0.65rem] transition-colors duration-200',
           isActive
@@ -59,7 +71,7 @@ export function BottomNavbar({
           className="relative z-10 text-[18px] leading-none"
         />
         <span className="relative z-10 leading-none">{label}</span>
-      </button>
+      </motion.button>
     );
   };
 
@@ -81,22 +93,25 @@ export function BottomNavbar({
           className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent"
         />
 
-        {renderTab('home', 'Home', faHouse)}
+        {renderTab('home', 'Home', faHouse, 0)}
         {renderTab(
           'discover',
           'Discover',
           activeTab === 'discover' ? faCompassSolid : faCompassRegular,
+          1,
         )}
-        {renderTab('reels', 'Reels', faClapperboard)}
+        {renderTab('reels', 'Reels', faClapperboard, 2)}
         {renderTab(
           'chat',
           'Chat',
           activeTab === 'chat' ? faCommentDotsSolid : faCommentDotsRegular,
+          3,
         )}
         {renderTab(
           'profile',
           'Profile',
           activeTab === 'profile' ? faUserSolid : faUserRegular,
+          4,
         )}
       </nav>
     </div>
