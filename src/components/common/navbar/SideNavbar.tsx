@@ -5,10 +5,10 @@ import {
   faUser as faUserRegular,
 } from '@fortawesome/free-regular-svg-icons';
 import {
+  faClapperboard,
   faCompass as faCompassSolid,
   faCommentDots as faCommentDotsSolid,
   faHouse,
-  faPlus,
   faUser as faUserSolid,
 } from '@fortawesome/free-solid-svg-icons';
 import logo from '@/assets/logo.png';
@@ -19,19 +19,19 @@ import type { NavTab } from './BottomNavbar';
 interface SideNavbarProps {
   activeTab: NavTab;
   onChangeTab: (tab: NavTab) => void;
-  onCreate?: () => void;
 }
 
 export function SideNavbar({
   activeTab,
   onChangeTab,
-  onCreate,
 }: SideNavbarProps) {
   const navBtnClass = (tab: NavTab) =>
     cn(
       'inline-flex w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border-none bg-transparent px-1.5 py-2.5 text-[0.68rem] transition-colors hover:text-[var(--text-primary)] lg:flex-row lg:justify-start lg:gap-3.5 lg:rounded-[14px] lg:px-3.5 lg:py-3 lg:text-[0.96rem] lg:hover:bg-[var(--bg-secondary)]',
       activeTab === tab
-        ? 'font-bold text-[var(--text-primary)] lg:bg-[var(--bg-secondary)]'
+        ? tab === 'reels'
+          ? 'font-bold text-[var(--accent)] lg:bg-[var(--bg-secondary)]'
+          : 'font-bold text-[var(--primary)] lg:bg-[var(--bg-secondary)]'
         : 'font-medium text-[var(--text-secondary)]',
     );
 
@@ -80,13 +80,12 @@ export function SideNavbar({
 
       <button
         type="button"
-        aria-label="Create post"
-        onClick={onCreate}
-        className="my-2 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-[14px] border-none text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 active:translate-y-0 active:scale-95 active:brightness-85 lg:order-6 lg:mt-3.5 lg:mb-1.5 lg:h-[46px] lg:w-full lg:gap-2 lg:text-[0.95rem] lg:font-semibold"
-        style={{ background: 'var(--eq-gradient)' }}
+        className={navBtnClass('reels')}
+        onClick={() => onChangeTab('reels')}
+        aria-current={activeTab === 'reels' ? 'page' : undefined}
       >
-        <FontAwesomeIcon icon={faPlus} className="text-[19px]" />
-        <span className="hidden lg:inline">Create</span>
+        <FontAwesomeIcon icon={faClapperboard} className="text-[19px]" />
+        <span>Reels</span>
       </button>
 
       <button

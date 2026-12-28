@@ -5,7 +5,6 @@ import {
   type NavTab,
 } from '@/components/common/navbar';
 import {
-  HEADER_AVATARS,
   INITIAL_MOODS,
   INITIAL_POSTS,
   SUGGESTED_USERS,
@@ -42,9 +41,9 @@ export function HomePage() {
 
         <div
           id="top"
-          className="mx-auto w-full max-w-[600px] pb-[calc(82px+env(safe-area-inset-bottom,0px))] md:max-w-[640px] md:px-3 md:pb-8 lg:max-w-[620px] xl:min-h-dvh xl:max-w-[640px] xl:border-r xl:border-[var(--border)]"
+          className="mx-auto w-full max-w-[600px] pb-[calc(98px+env(safe-area-inset-bottom,0px))] md:max-w-[640px] md:px-3 md:pb-8 lg:max-w-[620px] xl:min-h-dvh xl:max-w-[640px] xl:border-r xl:border-[var(--border)]"
         >
-          <HomeHeader avatars={HEADER_AVATARS} />
+          <HomeHeader />
           <Story moods={INITIAL_MOODS} />
           <FeedSection
             posts={INITIAL_POSTS}

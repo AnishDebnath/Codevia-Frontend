@@ -1,12 +1,6 @@
 import { env } from '@/config/env';
 import type { FeedPost, MoodItem, SuggestedUser } from './types';
 
-export const HEADER_AVATARS = [
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&crop=faces',
-];
-
 export const INITIAL_MOODS: MoodItem[] = [
   {
     id: 'add-mood',

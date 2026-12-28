@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCompass as faCompassRegular,
@@ -5,100 +6,99 @@ import {
   faUser as faUserRegular,
 } from '@fortawesome/free-regular-svg-icons';
 import {
+  faClapperboard,
   faCompass as faCompassSolid,
   faCommentDots as faCommentDotsSolid,
   faHouse,
-  faPlus,
   faUser as faUserSolid,
 } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/utils/cn';
 
-export type NavTab = 'home' | 'discover' | 'chat' | 'profile';
+export type NavTab = 'home' | 'discover' | 'reels' | 'chat' | 'profile';
 
 interface BottomNavbarProps {
   activeTab: NavTab;
   onChangeTab: (tab: NavTab) => void;
-  onCreate?: () => void;
 }
 
 export function BottomNavbar({
   activeTab,
   onChangeTab,
-  onCreate,
 }: BottomNavbarProps) {
-  const navBtnClass = (tab: NavTab) =>
-    cn(
-      'inline-flex min-w-[52px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border-none bg-transparent px-2 py-1 text-[0.68rem] transition-colors hover:text-[var(--text-primary)]',
-      activeTab === tab
-        ? 'font-bold text-[var(--text-primary)]'
-        : 'font-medium text-[var(--text-secondary)]',
+  const renderTab = (tab: NavTab, label: string, icon: typeof faHouse) => {
+    const isActive = activeTab === tab;
+
+    return (
+      <button
+        key={tab}
+        type="button"
+        onClick={() => onChangeTab(tab)}
+        aria-current={isActive ? 'page' : undefined}
+        className={cn(
+          'relative flex h-12 min-w-[52px] flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full border-none bg-transparent px-1.5 text-[0.65rem] transition-colors duration-200',
+          isActive
+            ? tab === 'reels'
+              ? 'font-bold text-[var(--accent)]'
+              : 'font-bold text-[var(--primary)]'
+            : 'font-medium text-[var(--text-primary)]/75 hover:text-[var(--text-primary)]',
+        )}
+      >
+        {isActive && (
+          <motion.span
+            layoutId="mobile-nav-pill"
+            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+            className="pointer-events-none absolute inset-0 rounded-full border border-white/70 bg-white/60"
+            style={{
+              boxShadow:
+                'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(15,23,42,0.08)',
+            }}
+          />
+        )}
+        <FontAwesomeIcon
+          icon={icon}
+          className="relative z-10 text-[18px] leading-none"
+        />
+        <span className="relative z-10 leading-none">{label}</span>
+      </button>
     );
+  };
 
   return (
-    <nav
-      aria-label="Mobile navigation"
-      className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-primary)_95%,transparent)] px-3 pt-2 pb-[calc(10px+env(safe-area-inset-bottom,0px))] backdrop-blur-md md:hidden"
-    >
-      <button
-        type="button"
-        className={navBtnClass('home')}
-        onClick={() => onChangeTab('home')}
-        aria-current={activeTab === 'home' ? 'page' : undefined}
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(14px+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 md:hidden">
+      <nav
+        aria-label="Mobile navigation"
+        className="pointer-events-auto relative flex w-full max-w-[396px] items-center justify-between gap-0.5 overflow-hidden rounded-full border border-white/55 bg-[color-mix(in_srgb,var(--surface)_58%,transparent)] p-1.5"
+        style={{
+          backdropFilter: 'blur(24px) saturate(185%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(185%)',
+          boxShadow:
+            'inset 0 1.5px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(255,255,255,0.22), 0 12px 32px rgba(15,23,42,0.14)',
+        }}
       >
-        <FontAwesomeIcon icon={faHouse} className="text-[19px]" />
-        <span>Home</span>
-      </button>
-
-      <button
-        type="button"
-        className={navBtnClass('discover')}
-        onClick={() => onChangeTab('discover')}
-        aria-current={activeTab === 'discover' ? 'page' : undefined}
-      >
-        <FontAwesomeIcon
-          icon={activeTab === 'discover' ? faCompassSolid : faCompassRegular}
-          className="text-[19px]"
+        {/* Subtle top liquid-glass specular sheen */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent"
         />
-        <span>Discover</span>
-      </button>
 
-      <button
-        type="button"
-        aria-label="Create post"
-        onClick={onCreate}
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[14px] border-none text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 active:translate-y-0 active:scale-95 active:brightness-85"
-        style={{ background: 'var(--eq-gradient)' }}
-      >
-        <FontAwesomeIcon icon={faPlus} className="text-[19px]" />
-      </button>
-
-      <button
-        type="button"
-        className={navBtnClass('chat')}
-        onClick={() => onChangeTab('chat')}
-        aria-current={activeTab === 'chat' ? 'page' : undefined}
-      >
-        <FontAwesomeIcon
-          icon={
-            activeTab === 'chat' ? faCommentDotsSolid : faCommentDotsRegular
-          }
-          className="text-[19px]"
-        />
-        <span>Chat</span>
-      </button>
-
-      <button
-        type="button"
-        className={navBtnClass('profile')}
-        onClick={() => onChangeTab('profile')}
-        aria-current={activeTab === 'profile' ? 'page' : undefined}
-      >
-        <FontAwesomeIcon
-          icon={activeTab === 'profile' ? faUserSolid : faUserRegular}
-          className="text-[19px]"
-        />
-        <span>Profile</span>
-      </button>
-    </nav>
+        {renderTab('home', 'Home', faHouse)}
+        {renderTab(
+          'discover',
+          'Discover',
+          activeTab === 'discover' ? faCompassSolid : faCompassRegular,
+        )}
+        {renderTab('reels', 'Reels', faClapperboard)}
+        {renderTab(
+          'chat',
+          'Chat',
+          activeTab === 'chat' ? faCommentDotsSolid : faCommentDotsRegular,
+        )}
+        {renderTab(
+          'profile',
+          'Profile',
+          activeTab === 'profile' ? faUserSolid : faUserRegular,
+        )}
+      </nav>
+    </div>
   );
 }
