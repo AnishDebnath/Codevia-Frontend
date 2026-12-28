@@ -99,8 +99,11 @@ export const INITIAL_POSTS: FeedPost[] = [
     avatar:
       'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
     caption: `${env.appName} makes connecting with others feel more natural and fun.`,
-    image:
-      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&h=760&fit=crop',
+    images: [
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1280&h=720&fit=crop',
+      'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=1000&fit=crop',
+      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&h=900&fit=crop',
+    ],
     likes: 34600,
     comments: '2.1k',
     previewComments: [
@@ -133,8 +136,10 @@ export const INITIAL_POSTS: FeedPost[] = [
     avatar:
       'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=120&h=120&fit=crop&crop=faces',
     caption: 'Golden hour coffee runs hit different when the crew shows up.',
-    image:
+    images: [
       'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=760&fit=crop',
+      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&h=760&fit=crop',
+    ],
     likes: 12400,
     comments: '842',
     previewComments: [

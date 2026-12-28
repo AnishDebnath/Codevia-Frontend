@@ -22,7 +22,7 @@ export interface FeedPost {
   timeAgo: string;
   avatar: string;
   caption: string;
-  image: string;
+  images: string[];
   likes: number;
   comments: string;
   previewComments: PostComment[];

@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faComment as faCommentRegular,
@@ -6,6 +7,7 @@ import {
   faStar as faStarRegular,
 } from '@fortawesome/free-regular-svg-icons';
 import {
+  faChevronLeft,
   faChevronRight,
   faEllipsisVertical,
   faRetweet,
@@ -21,6 +23,201 @@ interface FeedSectionProps {
   repostedIds: Record<string, boolean>;
   onToggleLike: (postId: string) => void;
   onToggleRepost: (postId: string) => void;
+}
+
+const SLIDE_VARIANTS = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? '100%' : '-100%',
+    opacity: 0.72,
+    scale: 1.03,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? '-100%' : '100%',
+    opacity: 0.72,
+    scale: 0.97,
+  }),
+};
+
+function PostMediaCarousel({
+  images,
+  caption,
+}: {
+  images: string[];
+  caption: string;
+}) {
+  const [[activeIndex, direction], setSlide] = useState<[number, number]>([0, 0]);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const total = images.length;
+  const hasMultiple = total > 1;
+  const activeSrc = images[activeIndex];
+  const activeRatio = ratios[activeSrc] ?? 4 / 3.4;
+
+  const recordRatio = (src: string, img: HTMLImageElement) => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    const nextRatio = img.naturalWidth / img.naturalHeight;
+    setRatios((prev) =>
+      prev[src] === nextRatio ? prev : { ...prev, [src]: nextRatio },
+    );
+  };
+
+  const goTo = (nextIndex: number) => {
+    const clamped = Math.max(0, Math.min(total - 1, nextIndex));
+    if (clamped === activeIndex) return;
+    setSlide([clamped, clamped > activeIndex ? 1 : -1]);
+  };
+
+  if (!hasMultiple) {
+    return (
+      <div
+        className="mt-3 overflow-hidden rounded-[22px] bg-[var(--bg-secondary)]"
+        style={{
+          aspectRatio: String(activeRatio),
+          transition: 'aspect-ratio 0.38s cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        <img
+          src={images[0]}
+          alt={caption}
+          onLoad={(e) => recordRatio(images[0], e.currentTarget)}
+          className="block h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="group relative mt-3 overflow-hidden rounded-[22px] bg-[var(--bg-secondary)] select-none"
+      style={{
+        aspectRatio: String(activeRatio),
+        transition: 'aspect-ratio 0.38s cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+    >
+      <motion.div
+        className="relative h-full w-full cursor-grab active:cursor-grabbing"
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.14}
+        onDragEnd={(_, info) => {
+          if (info.offset.x < -40 || info.velocity.x < -260) {
+            goTo(activeIndex + 1);
+          } else if (info.offset.x > 40 || info.velocity.x > 260) {
+            goTo(activeIndex - 1);
+          }
+        }}
+      >
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.img
+            key={activeSrc}
+            src={activeSrc}
+            alt={`${caption} (${activeIndex + 1} of ${total})`}
+            custom={direction}
+            variants={SLIDE_VARIANTS}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.32, ease: 'easeOut' },
+              scale: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+            }}
+            onLoad={(e) => recordRatio(activeSrc, e.currentTarget)}
+            draggable={false}
+            className="absolute inset-0 block h-full w-full object-cover"
+            style={{ willChange: 'transform, opacity' }}
+          />
+        </AnimatePresence>
+      </motion.div>
+
+      <span
+        className="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-xl border border-white/60 bg-white/78 px-2.5 py-1 text-[0.72rem] font-bold leading-none tabular-nums text-[var(--text-primary)]"
+        style={{
+          backdropFilter: 'blur(12px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(12px) saturate(160%)',
+          boxShadow:
+            'inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 8px rgba(15,23,42,0.12)',
+        }}
+      >
+        <span className="relative inline-flex h-[13px] w-[15px] items-center justify-center overflow-hidden text-[var(--primary)]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={activeIndex}
+              initial={{ y: 10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -10, opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
+            >
+              {String(activeIndex + 1).padStart(2, '0')}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+        <span className="text-[var(--text-muted)]">/</span>
+        <span className="font-semibold text-[var(--text-secondary)]">
+          {String(total).padStart(2, '0')}
+        </span>
+      </span>
+
+      <AnimatePresence>
+        {activeIndex > 0 && (
+          <motion.button
+            key="prev"
+            type="button"
+            onClick={() => goTo(activeIndex - 1)}
+            aria-label="Previous image"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-1/2 left-2.5 z-10 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/65 active:scale-95"
+          >
+            <FontAwesomeIcon icon={faChevronLeft} className="text-[12px]" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {activeIndex < total - 1 && (
+          <motion.button
+            key="next"
+            type="button"
+            onClick={() => goTo(activeIndex + 1)}
+            aria-label="Next image"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-1/2 right-2.5 z-10 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-none bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/65 active:scale-95"
+          >
+            <FontAwesomeIcon icon={faChevronRight} className="text-[12px]" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-1.5">
+        {images.map((src, idx) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => goTo(idx)}
+            aria-label={`View image ${idx + 1} of ${total}`}
+            className={cn(
+              'h-1.5 cursor-pointer rounded-full border-none p-0 transition-all duration-300 ease-out',
+              idx === activeIndex
+                ? 'w-5 bg-white'
+                : 'w-1.5 bg-white/55 hover:bg-white/80',
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function FeedSection({
@@ -90,14 +287,7 @@ export function FeedSection({
               {post.caption}
             </p>
 
-            <div className="mt-3 aspect-[4/3.4] overflow-hidden rounded-[22px] bg-[var(--bg-secondary)]">
-              <img
-                src={post.image}
-                alt={post.caption}
-                className="block h-full w-full object-cover"
-                loading="lazy"
-              />
-            </div>
+            <PostMediaCarousel images={post.images} caption={post.caption} />
 
             <div className="mt-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-[18px]">
